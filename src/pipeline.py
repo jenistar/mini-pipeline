@@ -5,11 +5,9 @@ import hashlib
 import sqlite3
 from pathlib import Path
 from typing import Literal
-
 from src.generation import generer_fichiers
-from src.persistance import creer_connexion, creer_tables, inserer_fichier
+from src.persistance import creer_connexion, creer_tables, inserer_avec_retry
 from src.traitement import LigneInvalideError, charger_fichier
-
 CHEMIN_BASE: Path = Path("pipeline.db")
 DOSSIER_DONNEES: Path = Path("data")
 
@@ -40,7 +38,7 @@ def traiter_fichier(connexion: sqlite3.Connection, chemin: Path) -> StatutFichie
         return "deja_traite"
     try:
         transactions = charger_fichier(chemin)
-        inserer_fichier(connexion, chemin.name, empreinte, transactions)
+        inserer_avec_retry(connexion, chemin.name, empreinte, transactions)
     except (LigneInvalideError, OSError, sqlite3.Error) as erreur:
         print(f"ECHEC {chemin} : {erreur}")
         return "echec"

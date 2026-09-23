@@ -2,6 +2,7 @@
 """
 
 import sqlite3
+import time
 from decimal import Decimal
 from pathlib import Path
 
@@ -134,3 +135,31 @@ def inserer_fichier(
                 for iban, total in total_par_iban_destinataire(transactions).items()
             ],
         )
+
+def inserer_avec_retry(
+    connexion: sqlite3.Connection,
+    nom_fichier: str,
+    empreinte: str,
+    transactions: list[Transaction],
+    tentatives: int = 3,
+    delai_secondes: float = 0.1,
+) -> None:
+    """Insertion avec retry sur les erreurs transitoires uniquement.
+
+    sqlite3.OperationalError signale un problème d'environnement (base
+    momentanément verrouillée par un autre processus, par exemple) : la
+    même insertion peut réussir un instant plus tard, donc on retente.
+    sqlite3.IntegrityError signale des données qui violent une contrainte :
+    rejouer la même insertion échouera toujours pareil, donc on ne retente
+    jamais et l'erreur remonte immédiatement.
+    """
+    derniere_erreur: sqlite3.OperationalError | None = None
+    for _ in range(tentatives):
+        try:
+            inserer_fichier(connexion, nom_fichier, empreinte, transactions)
+            return
+        except sqlite3.OperationalError as erreur:
+            derniere_erreur = erreur
+            time.sleep(delai_secondes)
+    assert derniere_erreur is not None
+    raise derniere_erreur
