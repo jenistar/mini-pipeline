@@ -1,7 +1,4 @@
-"""Étape 1 : génération de fichiers CSV de transactions financières.
-
-Les données sont reproductibles grâce à une graine (seed) fixée.
-"""
+"""Étape 1 : génération de fichiers CSV de transactions financières."""
 
 import csv
 import random
