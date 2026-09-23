@@ -103,3 +103,32 @@ def test_meme_contenu_sous_un_autre_nom_est_ignore(tmp_path: Path) -> None:
         assert compter(connexion, "SELECT COUNT(*) FROM transactions") == 23
     finally:
         connexion.close()
+
+
+def test_fichier_invalide_code_retour_non_nul_et_base_propre(tmp_path: Path) -> None:
+    """Étape 6 : un fichier corrompu fait échouer la pipeline proprement.
+"""
+    dossier = tmp_path / "data"
+    base = tmp_path / "pipeline.db"
+    dossier.mkdir()
+    contenu_corrompu = (
+        "datetime_transaction,iban_origine,pays_source,banque_source,"
+        "iban_destinataire,pays_destinataire,montant,devise\n"
+        "2024-03-01T09:12:00,FR001,FR,BANQUE_A,DE001,DE,100.00,EUR\n"
+        "2024-03-01T10:00:00,FR001,FR,BANQUE_A,DE001,DE,pas_un_nombre,EUR\n"
+    )
+    (dossier / "zz_corrompu.csv").write_text(contenu_corrompu, encoding="utf-8")
+
+    code_retour = lancer_pipeline(dossier, base)
+    assert code_retour == 1
+
+    connexion = creer_connexion(base)
+    try:
+        # Les 3 fichiers générés valides sont passés
+        assert compter(connexion, "SELECT COUNT(*) FROM fichiers") == 3
+        assert compter(connexion, "SELECT COUNT(*) FROM transactions") == 23
+        # Le fichier corrompu n'a laissé aucune trace
+        noms = [ligne[0] for ligne in connexion.execute("SELECT nom FROM fichiers")]
+        assert "zz_corrompu.csv" not in noms
+    finally:
+        connexion.close()

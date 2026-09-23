@@ -117,3 +117,4 @@ def total_par_iban_destinataire(transactions: list[Transaction]) -> dict[str, De
 def est_gros_montant(transaction: Transaction) -> bool:
     """Drapeau : True si le montant dépasse strictement 5000."""
     return transaction["montant"] > SEUIL_GROS_MONTANT
+
