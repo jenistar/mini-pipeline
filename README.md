@@ -9,7 +9,7 @@ le tout dans une base SQLite.
 Prérequis : Python 3.12 ou plus récent.
 
 ```
-git clone <url_du_depot>
+git clone https://github.com/jenistar/mini-pipeline.git
 cd mini-pipeline
 python -m venv .venv
 .venv\Scripts\activate        # Windows
