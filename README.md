@@ -1,6 +1,6 @@
 # Mini pipeline de transactions financières
 
-Projet de remise à niveau Python. Une pipeline locale qui génère des fichiers
+Projet  Python. Une pipeline locale qui génère des fichiers
 CSV de transactions financières, les charge, calcule des agrégats et insère
 le tout dans une base SQLite.
 
