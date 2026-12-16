@@ -73,24 +73,6 @@ code Python, ils sont manipulés en decimal.Decimal. La colonne gros_montant
 Développement d'un pipeline ETL permettant de générer, charger, valider et traiter des transactions financières.
 
 
-## 🏗️ Architecture du pipeline
-
-Voici l'architecture générale de mon pipeline ETL :
-
-![Architecture du Mini Pipeline ETL](assets/Mini pipeline de transactions financières.png)
-
-### 🔄 Pipeline Workflow
-
-1. **Extract** : génération et lecture des fichiers CSV.
-2. **Validate** : vérification des données et des formats.
-3. **Transform** : nettoyage et calcul des agrégats financiers.
-4. **Deduplicate** : identification des fichiers grâce à SHA-256.
-5. **Load** : stockage des transactions dans SQLite.
-6. **Test** : validation avec pytest et mypy.
-
-
-
-
 ## Stratégie pour les lignes invalides : rejet global
 
 Une ligne invalide (colonne manquante ou vide, montant non numérique, date
