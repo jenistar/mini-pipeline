@@ -65,9 +65,18 @@ centimes entiers pour éviter les erreurs d'arrondi des flottants ; dans le
 code Python, ils sont manipulés en decimal.Decimal. La colonne gros_montant
 (0 ou 1) marque les transactions dont le montant dépasse 5000.
 
-## ### 🏗️ Architecture du pipeline
 
-![Architecture du Mini Pipeline ETL](Mini pipeline de transactions financières.png)
+## ⚙️ Mini Pipeline – Financial Transactions ETL
+
+**Technologies :** Python · CSV · SQLite · SHA-256 · pytest · mypy
+
+Développement d'un pipeline ETL permettant de générer, charger, valider et traiter des transactions financières.
+
+### 🏗️ Architecture du pipeline
+
+![Architecture du Mini Pipeline ETL](mini-pipeline-architecture.png)
+
+
 
 ## Stratégie pour les lignes invalides : rejet global
 
