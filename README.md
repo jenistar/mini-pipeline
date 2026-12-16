@@ -65,6 +65,11 @@ centimes entiers pour éviter les erreurs d'arrondi des flottants ; dans le
 code Python, ils sont manipulés en decimal.Decimal. La colonne gros_montant
 (0 ou 1) marque les transactions dont le montant dépasse 5000.
 
+### Aperçu du ELT
+
+![Architecture ETL](assets/mini-pipeline-architecture.png)
+
+
 ## Stratégie pour les lignes invalides : rejet global
 
 Une ligne invalide (colonne manquante ou vide, montant non numérique, date
