@@ -65,9 +65,9 @@ centimes entiers pour éviter les erreurs d'arrondi des flottants ; dans le
 code Python, ils sont manipulés en decimal.Decimal. La colonne gros_montant
 (0 ou 1) marque les transactions dont le montant dépasse 5000.
 
-## 📊 Aperçu de la mini pipeline
+## ### 🏗️ Architecture du pipeline
 
-![mini pipeline]([assets/dashboard.png](https://github.com/jenistar/mini-pipeline/blob/main/assets/Mini%20pipeline%20de%20transactions%20financi%C3%A8res.png))
+![Architecture du Mini Pipeline ETL](Mini pipeline de transactions financières.png)
 
 ## Stratégie pour les lignes invalides : rejet global
 
