@@ -67,7 +67,7 @@ code Python, ils sont manipulés en decimal.Decimal. La colonne gros_montant
 
 ## 📊 Aperçu de la mini pipeline
 
-![mini pipeline](assets/dashboard.png)
+![mini pipeline]([assets/dashboard.png](https://github.com/jenistar/mini-pipeline/blob/main/assets/Mini%20pipeline%20de%20transactions%20financi%C3%A8res.png))
 
 ## Stratégie pour les lignes invalides : rejet global
 
